@@ -1,0 +1,4 @@
+project_id,name,location,energization_date,cost_of_delay_usd_per_day,notes
+SITE-A,Phoenix Campus Bldg 2 (fictional),Phoenix AZ,2027-05-15,375000,On schedule. 48 MW AI hall. Delay cost scaled from a public benchmark of about $14.2M per month for a 60 MW site.
+SITE-B,Columbus DC1 Phase 2 (fictional),Columbus OH,2027-10-01,300000,Utility energization slipped from 2027-04-01 to 2027-10-01. Equipment already bought now has spare time.
+SITE-C,Reno Hall 3 (fictional),Reno NV,2027-03-01,250000,Hall 3B fit-out deferred to Q3 2027.

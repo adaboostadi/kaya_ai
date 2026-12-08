@@ -1,0 +1,4 @@
+project_id,name,location,energization_date,cost_of_delay_usd_per_day,notes
+SITE-X,Dallas Hall 1 (fictional),Dallas TX,2027-06-01,420000,On schedule. Switchgear SWGR-X1 is on the critical path.
+SITE-Y,Atlanta Campus West (fictional),Atlanta GA,2027-11-01,280000,Energization slipped six months after a substation delay.
+SITE-Z,Quincy Bldg 4 (fictional),Quincy WA,2027-12-15,200000,Building 4 fit-out deferred by the owner.

@@ -1,0 +1,20 @@
+SITE X - DALLAS HALL 1 (FICTIONAL PROJECT - SAMPLE DATA)
+SECTION 26 23 00 - LOW-VOLTAGE SWITCHGEAR
+Applies to tags: SWGR-X1
+
+PART 1 - GENERAL
+1.2 DESIGN BASIS
+A. Maximum available fault current at SWGR-X1 shall be calculated on an infinite-bus basis using the upstream transformer TX-X1 at its minimum impedance (nominal impedance less a 7.5% tolerance).
+1.3 SEISMIC
+A. Seismic certification shall be provided per IBC 2021 for all switchgear.
+
+PART 2 - PRODUCTS
+2.1 RATINGS
+A. Rated voltage shall be 480 V, 3-phase, 4-wire.
+B. Main bus shall be rated not less than 4000 A.
+C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical.
+2.2 CONSTRUCTION
+A. Maximum lineup width shall be 200 in.
+B. Maximum shipping weight shall be 12,000 lb.
+
+END OF SECTION

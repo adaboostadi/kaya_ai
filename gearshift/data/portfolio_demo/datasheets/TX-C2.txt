@@ -1,0 +1,11 @@
+VENDOR-BRAVO (FICTIONAL) - PAD-MOUNTED TRANSFORMER SUBMITTAL DATA SHEET
+Project: Reno Hall 3 (Site C)   Tag: TX-C2   PO: PO-C-3102
+Rated power: 2500 kVA ONAN, 3-phase, 60 Hz
+HV (primary) winding: 12.47 kV grounded wye, BIL 95 kV
+LV (secondary) winding: 480Y/277 V, BIL 30 kV
+Impedance (%Z) at rated kVA, 85 C: 5.75 % (tested)
+Insulating fluid: FR3 natural ester
+Winding material: copper (HV and LV)
+Dimensions (W x D x H): 94 x 86 x 88 in
+Shipping weight: 17,200 lb
+Seismic certification: IBC 2021 certified

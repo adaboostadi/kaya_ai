@@ -1,0 +1,8 @@
+VENDOR-HOTEL (FICTIONAL) - LV SWITCHGEAR SUBMITTAL
+Reference: SWGR-Y3, Atlanta Campus West
+System voltage: 480 V
+Main bus ampacity: 3200 A
+Short circuit rating: 100 kA
+Width 168 in; depth 72 in; height 90 in
+Shipping weight: 8,900 lb
+Seismic qualification: IBC 2021 certified

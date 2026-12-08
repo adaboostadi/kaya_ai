@@ -1,0 +1,10 @@
+VENDOR-CHARLIE (FICTIONAL) - LOW-VOLTAGE SWITCHGEAR SUBMITTAL - SITE A
+Tag: SWGR-A2   PO: PO-A-1201   Status: delivered 2026-11-20, stored at site
+Fed from: TX-A2
+Rated voltage: 480 V, 3-phase, 4-wire, 60 Hz
+Main bus: 4000 A copper, silver-plated
+Main breaker: 4000 A, electrically operated, 100% rated
+Short-circuit current rating: 65 kA RMS symmetrical at 480 V
+Dimensions (W x D x H): 180 x 72 x 90 in
+Shipping weight: 9,800 lb
+Seismic certification: not included

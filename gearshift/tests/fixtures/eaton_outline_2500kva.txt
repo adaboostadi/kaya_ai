@@ -1,0 +1,6 @@
+3PH Padmount Transformer 60Hz
+2500.0 kVA KNAN 65 AWR FR3
+HV 12470D  95 kV BIL
+LV 480Y/277  30 kV BIL
+5.75 %IZ
+Approximate Weight  14452 lbs

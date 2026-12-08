@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      GEARSHIFT_NO_LLM: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit, robustness and real-format tests
+        run: python -m unittest discover -s tests -v
+      - name: Independent re-derivation of every reported number
+        run: python tests/independent_check.py
+      - name: MCP server smoke test (stdio, real MCP client)
+        run: python tests/mcp_smoke.py
+      - name: Demo screening runs end to end
+        run: python -m gearshift demo --html report.html > /dev/null

@@ -1,0 +1,8 @@
+unit_id,project_id,tag,equipment_type,description,vendor,po_number,status,promised_ship_date,actual_ship_date,delivered_date,location,need_on_site_date,datasheet,slot_spec,feeds,fed_by
+TX-X1,SITE-X,TX-X1,transformer,3000 kVA pad-mount 13.2 kV - 480Y/277 V,Vendor-India,PO-X-501,delivered,2026-10-01,2026-10-02,2026-10-09,Dallas site laydown,2027-03-15,datasheets/TX-X1.txt,,SWGR-X1,
+SWGR-X1,SITE-X,SWGR-X1,switchgear,480 V 4000 A switchgear lineup,Vendor-Golf,PO-X-601,in_fabrication,2027-06-14,,,"Vendor-Golf plant, Greenville SC",2027-04-12,,specs/SITE-X_26-23-00_switchgear.txt,,TX-X1
+SWGR-Y2,SITE-Y,SWGR-Y2,switchgear,480 V 4000 A switchgear lineup,Vendor-Golf,PO-Y-602,delivered,2026-07-06,2026-07-08,2026-07-14,Atlanta warehouse,2027-09-20,datasheets/SWGR-Y2.txt,,,
+SWGR-Y3,SITE-Y,SWGR-Y3,switchgear,480 V 3200 A switchgear lineup,Vendor-Hotel,PO-Y-603,in_fabrication,2027-01-25,,,"Vendor-Hotel plant, Nashville TN",2027-10-05,datasheets/SWGR-Y3.txt,,,
+SWGR-Z1,SITE-Z,SWGR-Z1,switchgear,480 V 4000 A switchgear lineup,Vendor-Golf,PO-Z-604,delivered,2026-09-14,2026-09-15,2026-09-25,Quincy laydown,2027-11-01,datasheets/SWGR-Z1.txt,,,
+SWGR-Z2,SITE-Z,SWGR-Z2,switchgear,480 V 4000 A switchgear lineup,Vendor-Hotel,PO-Z-605,delivered,2026-08-03,2026-08-05,2026-08-12,Quincy laydown,2027-11-15,datasheets/SWGR-Z2.txt,,,
+SWGR-Z3,SITE-Z,SWGR-Z3,switchgear,480 V 4000 A switchgear lineup,Vendor-Golf,PO-Z-606,delivered,2026-10-19,2026-10-20,2026-10-30,Quincy laydown,2027-12-01,datasheets/SWGR-Z3.txt,,,

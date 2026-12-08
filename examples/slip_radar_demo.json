@@ -1,0 +1,605 @@
+{
+  "tool": "slip_radar",
+  "version": "0.1.0",
+  "as_of": "2026-12-08",
+  "data_dir": "data/portfolio_demo",
+  "summary": "1 unit(s) forecast late at P50 and 1 more at risk at P90, across 3 projects. Delay cost at P50: $36,750,000 (if those units are on the critical path). 6 unit(s) have at least 60 days of spare time and could be lent to another site.",
+  "late_units": [
+    "TX-A2"
+  ],
+  "at_risk_units": [
+    "GEN-A1"
+  ],
+  "donor_candidates": [
+    "TX-C2",
+    "TX-B1",
+    "SWGR-B1",
+    "TX-B3",
+    "SWGR-A2",
+    "TX-A1"
+  ],
+  "units": [
+    {
+      "unit_id": "TX-A1",
+      "project_id": "SITE-A",
+      "site": "Phoenix Campus Bldg 2 (fictional)",
+      "tag": "TX-A1",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 13.8 kV - 480Y/277 V",
+      "vendor": "Vendor-Alpha",
+      "po_number": "PO-A-1101",
+      "status": "delivered",
+      "location": "Phoenix site laydown",
+      "need_on_site": "2027-02-15",
+      "ship": null,
+      "forecast_arrival": {
+        "p50": "2026-09-18",
+        "p90": "2026-09-18",
+        "basis": "delivered (actual date)",
+        "confidence": 0.99
+      },
+      "float_days": {
+        "p50": 150,
+        "p90": 150
+      },
+      "risk": "IN_HAND",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 375000.0,
+      "spare_days": 69,
+      "donor_candidate": true,
+      "datasheet": "datasheets/TX-A1.txt",
+      "slot_spec": "specs/SITE-A_26-12-19_transformers.txt",
+      "feeds": [
+        "SWGR-A1"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 2
+        },
+        {
+          "doc": "projects.csv",
+          "row": 2
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 15
+        }
+      ]
+    },
+    {
+      "unit_id": "TX-A2",
+      "project_id": "SITE-A",
+      "site": "Phoenix Campus Bldg 2 (fictional)",
+      "tag": "TX-A2",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 13.8 kV - 480Y/277 V",
+      "vendor": "Vendor-Alpha",
+      "po_number": "PO-A-1102",
+      "status": "in_fabrication",
+      "location": "Vendor-Alpha factory, Monterrey MX",
+      "need_on_site": "2027-03-01",
+      "ship": {
+        "p50": "2027-05-31",
+        "p90": "2027-06-27"
+      },
+      "forecast_arrival": {
+        "p50": "2027-06-07",
+        "p90": "2027-07-04",
+        "basis": "promised ship 2027-05-24 + vendor slip P50 7 d / P90 34 d (this vendor, this equipment type, n=12) + 7 d transit",
+        "confidence": 0.8
+      },
+      "float_days": {
+        "p50": -98,
+        "p90": -125
+      },
+      "risk": "LATE",
+      "days_late": {
+        "p50": 98,
+        "p90": 125
+      },
+      "delay_cost_usd": {
+        "p50": 36750000,
+        "p90": 46875000
+      },
+      "cost_of_delay_usd_per_day": 375000.0,
+      "spare_days": -125,
+      "donor_candidate": false,
+      "datasheet": "datasheets/TX-A2.txt",
+      "slot_spec": "specs/SITE-A_26-12-19_transformers.txt",
+      "feeds": [
+        "SWGR-A2"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 3
+        },
+        {
+          "doc": "projects.csv",
+          "row": 2
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 2
+        },
+        {
+          "doc": "delivery_history.csv",
+          "rows": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "unit_id": "SWGR-A2",
+      "project_id": "SITE-A",
+      "site": "Phoenix Campus Bldg 2 (fictional)",
+      "tag": "SWGR-A2",
+      "equipment_type": "switchgear",
+      "description": "480 V 4000 A low-voltage switchgear",
+      "vendor": "Vendor-Charlie",
+      "po_number": "PO-A-1201",
+      "status": "delivered",
+      "location": "Phoenix site laydown",
+      "need_on_site": "2027-03-15",
+      "ship": null,
+      "forecast_arrival": {
+        "p50": "2026-11-20",
+        "p90": "2026-11-20",
+        "basis": "delivered (actual date)",
+        "confidence": 0.99
+      },
+      "float_days": {
+        "p50": 115,
+        "p90": 115
+      },
+      "risk": "IN_HAND",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 375000.0,
+      "spare_days": 97,
+      "donor_candidate": true,
+      "datasheet": "datasheets/SWGR-A2.txt",
+      "slot_spec": null,
+      "feeds": [],
+      "fed_by": [
+        "TX-A2"
+      ],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 4
+        },
+        {
+          "doc": "projects.csv",
+          "row": 2
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 15
+        }
+      ]
+    },
+    {
+      "unit_id": "GEN-A1",
+      "project_id": "SITE-A",
+      "site": "Phoenix Campus Bldg 2 (fictional)",
+      "tag": "GEN-A1",
+      "equipment_type": "generator",
+      "description": "2.5 MW diesel standby generator",
+      "vendor": "Vendor-Delta",
+      "po_number": "PO-A-1301",
+      "status": "in_fabrication",
+      "location": "Vendor-Delta factory, Lafayette IN",
+      "need_on_site": "2027-04-01",
+      "ship": {
+        "p50": "2027-03-26",
+        "p90": "2027-04-11"
+      },
+      "forecast_arrival": {
+        "p50": "2027-03-31",
+        "p90": "2027-04-16",
+        "basis": "promised ship 2027-03-22 + vendor slip P50 4 d / P90 20 d (this vendor, this equipment type, n=11) + 5 d transit",
+        "confidence": 0.8
+      },
+      "float_days": {
+        "p50": 1,
+        "p90": -15
+      },
+      "risk": "AT_RISK",
+      "days_late": {
+        "p50": 0,
+        "p90": 15
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 5625000
+      },
+      "cost_of_delay_usd_per_day": 375000.0,
+      "spare_days": -15,
+      "donor_candidate": false,
+      "datasheet": null,
+      "slot_spec": null,
+      "feeds": [],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 5
+        },
+        {
+          "doc": "projects.csv",
+          "row": 2
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 8
+        },
+        {
+          "doc": "delivery_history.csv",
+          "rows": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "unit_id": "TX-B1",
+      "project_id": "SITE-B",
+      "site": "Columbus DC1 Phase 2 (fictional)",
+      "tag": "TX-B1",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 13.8 kV - 480Y/277 V",
+      "vendor": "Vendor-Bravo",
+      "po_number": "PO-B-2101",
+      "status": "delivered",
+      "location": "Columbus storage yard",
+      "need_on_site": "2027-08-01",
+      "ship": null,
+      "forecast_arrival": {
+        "p50": "2026-10-15",
+        "p90": "2026-10-15",
+        "basis": "delivered (actual date)",
+        "confidence": 0.99
+      },
+      "float_days": {
+        "p50": 290,
+        "p90": 290
+      },
+      "risk": "IN_HAND",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 300000.0,
+      "spare_days": 236,
+      "donor_candidate": true,
+      "datasheet": "datasheets/TX-B1.txt",
+      "slot_spec": "specs/SITE-B_26-12-19_transformers.txt",
+      "feeds": [
+        "SWGR-B1"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 6
+        },
+        {
+          "doc": "projects.csv",
+          "row": 3
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 10
+        }
+      ]
+    },
+    {
+      "unit_id": "TX-B3",
+      "project_id": "SITE-B",
+      "site": "Columbus DC1 Phase 2 (fictional)",
+      "tag": "TX-B3",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 13.8 kV - 480Y/277 V",
+      "vendor": "Vendor-Echo",
+      "po_number": "PO-B-2103",
+      "status": "in_fabrication",
+      "location": "Vendor-Echo factory, Houston TX",
+      "need_on_site": "2027-08-15",
+      "ship": {
+        "p50": "2027-01-23",
+        "p90": "2027-02-01"
+      },
+      "forecast_arrival": {
+        "p50": "2027-01-28",
+        "p90": "2027-02-06",
+        "basis": "promised ship 2027-01-18 + vendor slip P50 5 d / P90 14 d (this vendor, this equipment type, n=12) + 5 d transit",
+        "confidence": 0.8
+      },
+      "float_days": {
+        "p50": 199,
+        "p90": 190
+      },
+      "risk": "ON_TRACK",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 300000.0,
+      "spare_days": 190,
+      "donor_candidate": true,
+      "datasheet": "datasheets/TX-B3.txt",
+      "slot_spec": "specs/SITE-B_26-12-19_transformers.txt",
+      "feeds": [
+        "SWGR-B3"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 7
+        },
+        {
+          "doc": "projects.csv",
+          "row": 3
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 6
+        },
+        {
+          "doc": "delivery_history.csv",
+          "rows": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "unit_id": "SWGR-B1",
+      "project_id": "SITE-B",
+      "site": "Columbus DC1 Phase 2 (fictional)",
+      "tag": "SWGR-B1",
+      "equipment_type": "switchgear",
+      "description": "480 V 4000 A low-voltage switchgear",
+      "vendor": "Vendor-Charlie",
+      "po_number": "PO-B-2201",
+      "status": "delivered",
+      "location": "Columbus storage yard",
+      "need_on_site": "2027-08-01",
+      "ship": null,
+      "forecast_arrival": {
+        "p50": "2026-09-10",
+        "p90": "2026-09-10",
+        "basis": "delivered (actual date)",
+        "confidence": 0.99
+      },
+      "float_days": {
+        "p50": 325,
+        "p90": 325
+      },
+      "risk": "IN_HAND",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 300000.0,
+      "spare_days": 236,
+      "donor_candidate": true,
+      "datasheet": "datasheets/SWGR-B1.txt",
+      "slot_spec": null,
+      "feeds": [],
+      "fed_by": [
+        "TX-B1"
+      ],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 8
+        },
+        {
+          "doc": "projects.csv",
+          "row": 3
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 10
+        }
+      ]
+    },
+    {
+      "unit_id": "TX-C1",
+      "project_id": "SITE-C",
+      "site": "Reno Hall 3 (fictional)",
+      "tag": "TX-C1",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 12.47 kV - 480Y/277 V",
+      "vendor": "Vendor-Alpha",
+      "po_number": "PO-C-3101",
+      "status": "shipped",
+      "location": "Vendor-Alpha factory, Monterrey MX",
+      "need_on_site": "2027-01-20",
+      "ship": {
+        "p50": "2026-12-03",
+        "p90": "2026-12-03"
+      },
+      "forecast_arrival": {
+        "p50": "2026-12-12",
+        "p90": "2026-12-15",
+        "basis": "shipped (ship date + transit)",
+        "confidence": 0.9
+      },
+      "float_days": {
+        "p50": 39,
+        "p90": 36
+      },
+      "risk": "ON_TRACK",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 250000.0,
+      "spare_days": 36,
+      "donor_candidate": false,
+      "datasheet": null,
+      "slot_spec": null,
+      "feeds": [
+        "SWGR-C1"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 9
+        },
+        {
+          "doc": "projects.csv",
+          "row": 4
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "unit_id": "TX-C2",
+      "project_id": "SITE-C",
+      "site": "Reno Hall 3 (fictional)",
+      "tag": "TX-C2",
+      "equipment_type": "transformer",
+      "description": "2500 kVA pad-mount 12.47 kV - 480Y/277 V",
+      "vendor": "Vendor-Bravo",
+      "po_number": "PO-C-3102",
+      "status": "delivered",
+      "location": "Reno storage yard",
+      "need_on_site": "2027-09-01",
+      "ship": null,
+      "forecast_arrival": {
+        "p50": "2026-08-20",
+        "p90": "2026-08-20",
+        "basis": "delivered (actual date)",
+        "confidence": 0.99
+      },
+      "float_days": {
+        "p50": 377,
+        "p90": 377
+      },
+      "risk": "IN_HAND",
+      "days_late": {
+        "p50": 0,
+        "p90": 0
+      },
+      "delay_cost_usd": {
+        "p50": 0,
+        "p90": 0
+      },
+      "cost_of_delay_usd_per_day": 250000.0,
+      "spare_days": 267,
+      "donor_candidate": true,
+      "datasheet": "datasheets/TX-C2.txt",
+      "slot_spec": null,
+      "feeds": [
+        "SWGR-C2"
+      ],
+      "fed_by": [],
+      "assumptions": [],
+      "sources": [
+        {
+          "doc": "equipment_register.csv",
+          "row": 10
+        },
+        {
+          "doc": "projects.csv",
+          "row": 4
+        },
+        {
+          "doc": "lanes.csv",
+          "row": 14
+        }
+      ]
+    }
+  ],
+  "next_step": "Run screen_donors for TX-A2 to see which donors can safely stand in.",
+  "notes": [
+    "P50/P90 come from each vendor's promised-vs-actual ship history; sample size is shown per unit.",
+    "Delay cost = days late x the project's cost of delay per day, and assumes the unit is on the critical path."
+  ],
+  "run_stats": {
+    "latency_ms": 2,
+    "llm_calls": 0
+  }
+}

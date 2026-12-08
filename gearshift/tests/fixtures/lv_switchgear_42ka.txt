@@ -1,0 +1,4 @@
+LOW VOLTAGE SWITCHGEAR (TEAM-WRITTEN TEST SHEET)
+Rated voltage: 480 V
+Main bus: 4000 A
+Short-circuit current rating: 42 kA at 480 V

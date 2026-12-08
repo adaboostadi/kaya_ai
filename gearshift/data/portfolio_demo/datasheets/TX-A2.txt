@@ -1,0 +1,11 @@
+VENDOR-ALPHA (FICTIONAL) - TRANSFORMER SUBMITTAL (APPROVED) - SITE A
+Tag: TX-A2   PO: PO-A-1102   Status: in fabrication, promised ship 2027-05-24
+kVA rating: 2500 kVA ONAN
+Primary: 13.8 kV delta; Primary BIL: 95 kV
+Secondary: 480Y/277 V
+Impedance: 5.75% nominal (design value)
+Fluid: natural ester (FR3)
+Windings: copper
+Dimensions (W x D x H): 96 x 88 x 90 in
+Weight: 17,400 lb
+Seismic certification: not included

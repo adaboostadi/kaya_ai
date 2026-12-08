@@ -1,0 +1,13 @@
+VENDOR-BRAVO (FICTIONAL) - PAD-MOUNTED TRANSFORMER SUBMITTAL DATA SHEET
+Project: Columbus DC1 Phase 2 (Site B)   Tag: TX-B1   PO: PO-B-2101
+Serial number: BRV-24-11873
+Rated power: 2500 kVA ONAN, 3-phase, 60 Hz
+HV (primary) winding: 13.8 kV delta, BIL 95 kV
+LV (secondary) winding: 480Y/277 V, BIL 30 kV
+Impedance (%Z) at rated kVA, 85 C: 4.50 % (tested)
+Insulating fluid: FR3 natural ester
+Winding material: copper (HV and LV)
+Dimensions (W x D x H): 94 x 86 x 88 in
+Shipping weight: 16,900 lb
+Seismic certification: none (not ordered)
+Factory test report: TR-24-11873 (routine tests per IEEE C57.12.90)

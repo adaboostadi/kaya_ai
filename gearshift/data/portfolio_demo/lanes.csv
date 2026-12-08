@@ -1,0 +1,17 @@
+location,project_id,transit_days
+"Vendor-Alpha factory, Monterrey MX",SITE-A,7
+"Vendor-Alpha factory, Monterrey MX",SITE-B,9
+"Vendor-Alpha factory, Monterrey MX",SITE-C,9
+"Vendor-Echo factory, Houston TX",SITE-A,6
+"Vendor-Echo factory, Houston TX",SITE-B,5
+"Vendor-Echo factory, Houston TX",SITE-C,8
+"Vendor-Delta factory, Lafayette IN",SITE-A,5
+Columbus storage yard,SITE-A,6
+Columbus storage yard,SITE-B,1
+Columbus storage yard,SITE-C,7
+Reno storage yard,SITE-A,4
+Reno storage yard,SITE-B,7
+Reno storage yard,SITE-C,1
+Phoenix site laydown,SITE-A,0
+Phoenix site laydown,SITE-B,6
+Phoenix site laydown,SITE-C,4

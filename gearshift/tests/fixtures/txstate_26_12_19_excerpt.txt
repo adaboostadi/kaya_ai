@@ -1,0 +1,7 @@
+SECTION 26 12 19 15KV PAD-MOUNTED, LIQUID-FILLED TRANSFORMERS FOR MEDIUM VOLTAGE SYSTEMS
+B. Ordering Specifications:
+3 phase Pad-mount,
+12,470 Delta 95KV BIL primary,
+5.75% Impedance or manufacturer's standard
+L.V. BIL: 30 kV
+Insulating: FR-3 oil

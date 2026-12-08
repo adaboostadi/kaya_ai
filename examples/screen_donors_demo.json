@@ -1,0 +1,1720 @@
+{
+  "tool": "screen_donors",
+  "version": "0.1.0",
+  "as_of": "2026-12-08",
+  "late_unit": {
+    "unit_id": "TX-A2",
+    "project_id": "SITE-A",
+    "site": "Phoenix Campus Bldg 2 (fictional)",
+    "tag": "TX-A2",
+    "equipment_type": "transformer",
+    "description": "2500 kVA pad-mount 13.8 kV - 480Y/277 V",
+    "vendor": "Vendor-Alpha",
+    "po_number": "PO-A-1102",
+    "status": "in_fabrication",
+    "location": "Vendor-Alpha factory, Monterrey MX",
+    "need_on_site": "2027-03-01",
+    "ship": {
+      "p50": "2027-05-31",
+      "p90": "2027-06-27"
+    },
+    "forecast_arrival": {
+      "p50": "2027-06-07",
+      "p90": "2027-07-04",
+      "basis": "promised ship 2027-05-24 + vendor slip P50 7 d / P90 34 d (this vendor, this equipment type, n=12) + 7 d transit",
+      "confidence": 0.8
+    },
+    "float_days": {
+      "p50": -98,
+      "p90": -125
+    },
+    "risk": "LATE",
+    "days_late": {
+      "p50": 98,
+      "p90": 125
+    },
+    "delay_cost_usd": {
+      "p50": 36750000,
+      "p90": 46875000
+    },
+    "cost_of_delay_usd_per_day": 375000.0,
+    "spare_days": -125,
+    "donor_candidate": false,
+    "datasheet": "datasheets/TX-A2.txt",
+    "slot_spec": "specs/SITE-A_26-12-19_transformers.txt",
+    "feeds": [
+      "SWGR-A2"
+    ],
+    "fed_by": [],
+    "assumptions": [],
+    "sources": [
+      {
+        "doc": "equipment_register.csv",
+        "row": 3
+      },
+      {
+        "doc": "projects.csv",
+        "row": 2
+      },
+      {
+        "doc": "lanes.csv",
+        "row": 2
+      },
+      {
+        "doc": "delivery_history.csv",
+        "rows": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  "approval_required": true,
+  "actions_taken": [],
+  "options": [
+    {
+      "donor": "TX-B3",
+      "donor_site": "SITE-B",
+      "donor_status": "in_fabrication",
+      "donor_location": "Vendor-Echo factory, Houston TX",
+      "recommendation": "PROPOSE",
+      "reason": "arrives 2027-01-29 at P50 (31 days before need) and removes 98 days of delay; SITE-B stays covered by taking TX-A2 (40 days to spare at P90)",
+      "value_usd": 36750000,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "PASS",
+        "confidence": 0.95,
+        "summary": "TX-B3 can stand in for TX-A2's slot at SITE-A: 14 of 14 checks pass.",
+        "headline_match": true,
+        "blocking_issues": [],
+        "checks": [
+          {
+            "check": "spec.kva",
+            "layer": "spec",
+            "title": "Rated power",
+            "status": "PASS",
+            "severity": "major",
+            "required": "2,500 kVA",
+            "actual": "2,500 kVA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 16,
+                "quote": "A. The transformer shall be rated 2500 kVA, ONAN."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 3,
+                "quote": "Rating: 2500 kVA, ONAN, 65 C rise"
+              }
+            ]
+          },
+          {
+            "check": "spec.primary_v",
+            "layer": "spec",
+            "title": "Primary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "13.8 kV",
+            "actual": "13.8 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 17,
+                "quote": "B. Primary voltage shall be 13.8 kV delta."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 4,
+                "quote": "Primary voltage: 13800 V delta, 95 kV BIL"
+              }
+            ]
+          },
+          {
+            "check": "spec.secondary_v",
+            "layer": "spec",
+            "title": "Secondary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 18,
+                "quote": "C. Secondary voltage shall be 480Y/277 V."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 5,
+                "quote": "Secondary voltage: 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "spec.impedance_pct",
+            "layer": "spec",
+            "title": "Percent impedance",
+            "status": "PASS",
+            "severity": "major",
+            "required": "5.75% +/-7.5% (5.32 to 6.18%)",
+            "actual": "5.75%",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 19,
+                "quote": "D. Percent impedance shall be 5.75% with a tolerance of +/- 7.5% per IEEE C57.12.00."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 6,
+                "quote": "Percent impedance: 5.75 % nominal (design value; IEEE tolerance applies)"
+              }
+            ]
+          },
+          {
+            "check": "spec.bil_kv",
+            "layer": "spec",
+            "title": "Primary BIL",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 95 kV",
+            "actual": "95 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 20,
+                "quote": "E. Primary BIL shall be not less than 95 kV."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 4,
+                "quote": "Primary voltage: 13800 V delta, 95 kV BIL"
+              }
+            ]
+          },
+          {
+            "check": "spec.fluid",
+            "layer": "spec",
+            "title": "Insulating fluid",
+            "status": "PASS",
+            "severity": "major",
+            "required": "natural ester",
+            "actual": "natural ester",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 22,
+                "quote": "A. Insulating fluid shall be natural ester (FR3 or equal)."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 7,
+                "quote": "Dielectric fluid: natural ester (FR3)"
+              }
+            ]
+          },
+          {
+            "check": "spec.winding",
+            "layer": "spec",
+            "title": "Winding material",
+            "status": "PASS",
+            "severity": "minor",
+            "required": "copper",
+            "actual": "copper",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 23,
+                "quote": "B. Windings shall be copper."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 8,
+                "quote": "Conductor: copper windings"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 100 in",
+            "actual": "92 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 24,
+                "quote": "C. Maximum width shall be 100 in."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 9,
+                "quote": "Outline dimensions: width 92 in, depth 84 in, height 86 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.depth_in",
+            "layer": "spec",
+            "title": "Depth",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 92 in",
+            "actual": "84 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 25,
+                "quote": "D. Maximum depth shall be 92 in."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 9,
+                "quote": "Outline dimensions: width 92 in, depth 84 in, height 86 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.height_in",
+            "layer": "spec",
+            "title": "Height",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 96 in",
+            "actual": "86 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 26,
+                "quote": "E. Maximum height shall be 96 in."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 9,
+                "quote": "Outline dimensions: width 92 in, depth 84 in, height 86 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 18,000 lb",
+            "actual": "16,204 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 27,
+                "quote": "F. Maximum shipping weight shall be 18,000 lb (crane C-2 limit)."
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 10,
+                "quote": "Approximate weight: 7,350 kg"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Voltage into SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 480 V (SWGR-A2 rating)",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-B3.txt",
+                "line": 5,
+                "quote": "Secondary voltage: 480Y/277 V"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 4,
+                "quote": "Rated voltage: 480 V, 3-phase, 4-wire, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Available fault current at SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 65 kA (SWGR-A2 short-circuit rating)",
+            "actual": "56.5 kA",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A; I_SC = 3,007 A / (5.319% / 100) = 56.5 kA (infinite bus)",
+            "note": "56.5 kA available vs 65 kA rating (13% margin). Impedance used: nominal 5.75% less the 7.5% tolerance, as the spec's design basis requires. Minimum impedance that keeps this within rating: 4.63% (as a nominal value before the 7.5% tolerance: 5.00%).",
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-B3.txt",
+                "line": 3,
+                "quote": "Rating: 2500 kVA, ONAN, 65 C rise"
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 5,
+                "quote": "Secondary voltage: 480Y/277 V"
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 6,
+                "quote": "Percent impedance: 5.75 % nominal (design value; IEEE tolerance applies)"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 7,
+                "quote": "Short-circuit current rating: 65 kA RMS symmetrical at 480 V"
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 9,
+                "quote": "A. Short-circuit design basis: maximum available fault current at the low-voltage switchgear shall be calculated on an infinite-bus basis (utility source impedance neglected)."
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 10,
+                "quote": "B. Maximum available fault current shall be calculated using the minimum transformer impedance permitted by paragraph 2.1.D."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Full-load current vs SWGR-A2 main bus",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 4,000 A",
+            "actual": "3,007 A",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A",
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-B3.txt",
+                "line": 3,
+                "quote": "Rating: 2500 kVA, ONAN, 65 C rise"
+              },
+              {
+                "doc": "TX-B3.txt",
+                "line": 5,
+                "quote": "Secondary voltage: 480Y/277 V"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 5,
+                "quote": "Main bus: 4000 A copper, silver-plated"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Procurement lead"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2027-01-29",
+          "p90": "2027-02-07"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 98,
+        "days_removed_basis": "P50",
+        "transit_days": 6,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 5
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-08-15",
+        "TX-A2_arrival_if_redirected_p90": "2027-07-06",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 3
+        }
+      }
+    },
+    {
+      "donor": "TX-A1",
+      "donor_site": "SITE-A",
+      "donor_status": "delivered",
+      "donor_location": "Phoenix site laydown",
+      "recommendation": "NOT_WORTH_IT",
+      "reason": "moves the delay: TX-A1's own slot at SITE-A would then be 139 days late at P90",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "PASS",
+        "confidence": 0.95,
+        "summary": "TX-A1 can stand in for TX-A2's slot at SITE-A: 14 of 14 checks pass.",
+        "headline_match": true,
+        "blocking_issues": [],
+        "checks": [
+          {
+            "check": "spec.kva",
+            "layer": "spec",
+            "title": "Rated power",
+            "status": "PASS",
+            "severity": "major",
+            "required": "2,500 kVA",
+            "actual": "2,500 kVA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 16,
+                "quote": "A. The transformer shall be rated 2500 kVA, ONAN."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 3,
+                "quote": "kVA rating: 2500 kVA ONAN"
+              }
+            ]
+          },
+          {
+            "check": "spec.primary_v",
+            "layer": "spec",
+            "title": "Primary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "13.8 kV",
+            "actual": "13.8 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 17,
+                "quote": "B. Primary voltage shall be 13.8 kV delta."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 4,
+                "quote": "Primary: 13.8 kV delta; Primary BIL: 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.secondary_v",
+            "layer": "spec",
+            "title": "Secondary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 18,
+                "quote": "C. Secondary voltage shall be 480Y/277 V."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 5,
+                "quote": "Secondary: 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "spec.impedance_pct",
+            "layer": "spec",
+            "title": "Percent impedance",
+            "status": "PASS",
+            "severity": "major",
+            "required": "5.75% +/-7.5% (5.32 to 6.18%)",
+            "actual": "5.82%",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 19,
+                "quote": "D. Percent impedance shall be 5.75% with a tolerance of +/- 7.5% per IEEE C57.12.00."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 6,
+                "quote": "Impedance: 5.82% (tested, factory test report TR-A-1101)"
+              }
+            ]
+          },
+          {
+            "check": "spec.bil_kv",
+            "layer": "spec",
+            "title": "Primary BIL",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 95 kV",
+            "actual": "95 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 20,
+                "quote": "E. Primary BIL shall be not less than 95 kV."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 4,
+                "quote": "Primary: 13.8 kV delta; Primary BIL: 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.fluid",
+            "layer": "spec",
+            "title": "Insulating fluid",
+            "status": "PASS",
+            "severity": "major",
+            "required": "natural ester",
+            "actual": "natural ester",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 22,
+                "quote": "A. Insulating fluid shall be natural ester (FR3 or equal)."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 7,
+                "quote": "Fluid: natural ester (FR3)"
+              }
+            ]
+          },
+          {
+            "check": "spec.winding",
+            "layer": "spec",
+            "title": "Winding material",
+            "status": "PASS",
+            "severity": "minor",
+            "required": "copper",
+            "actual": "copper",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 23,
+                "quote": "B. Windings shall be copper."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 8,
+                "quote": "Windings: copper"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 100 in",
+            "actual": "96 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 24,
+                "quote": "C. Maximum width shall be 100 in."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 96 x 88 x 90 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.depth_in",
+            "layer": "spec",
+            "title": "Depth",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 92 in",
+            "actual": "88 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 25,
+                "quote": "D. Maximum depth shall be 92 in."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 96 x 88 x 90 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.height_in",
+            "layer": "spec",
+            "title": "Height",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 96 in",
+            "actual": "90 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 26,
+                "quote": "E. Maximum height shall be 96 in."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 96 x 88 x 90 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 18,000 lb",
+            "actual": "17,400 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 27,
+                "quote": "F. Maximum shipping weight shall be 18,000 lb (crane C-2 limit)."
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 10,
+                "quote": "Weight: 17,400 lb"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Voltage into SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 480 V (SWGR-A2 rating)",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-A1.txt",
+                "line": 5,
+                "quote": "Secondary: 480Y/277 V"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 4,
+                "quote": "Rated voltage: 480 V, 3-phase, 4-wire, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Available fault current at SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 65 kA (SWGR-A2 short-circuit rating)",
+            "actual": "51.7 kA",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A; I_SC = 3,007 A / (5.820% / 100) = 51.7 kA (infinite bus)",
+            "note": "51.7 kA available vs 65 kA rating (21% margin). Impedance used: tested impedance from the transformer's own document. Minimum impedance that keeps this within rating: 4.63%.",
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-A1.txt",
+                "line": 3,
+                "quote": "kVA rating: 2500 kVA ONAN"
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 5,
+                "quote": "Secondary: 480Y/277 V"
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 6,
+                "quote": "Impedance: 5.82% (tested, factory test report TR-A-1101)"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 7,
+                "quote": "Short-circuit current rating: 65 kA RMS symmetrical at 480 V"
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 9,
+                "quote": "A. Short-circuit design basis: maximum available fault current at the low-voltage switchgear shall be calculated on an infinite-bus basis (utility source impedance neglected)."
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 10,
+                "quote": "B. Maximum available fault current shall be calculated using the minimum transformer impedance permitted by paragraph 2.1.D."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Full-load current vs SWGR-A2 main bus",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 4,000 A",
+            "actual": "3,007 A",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A",
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-A1.txt",
+                "line": 3,
+                "quote": "kVA rating: 2500 kVA ONAN"
+              },
+              {
+                "doc": "TX-A1.txt",
+                "line": 5,
+                "quote": "Secondary: 480Y/277 V"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 5,
+                "quote": "Main bus: 4000 A copper, silver-plated"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Procurement lead"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-10",
+          "p90": "2026-12-10"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 98,
+        "days_removed_basis": "P50",
+        "transit_days": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 15
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-02-15",
+        "TX-A2_arrival_if_redirected_p90": "2027-07-04",
+        "shortfall_days_p90": 139,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 2
+        }
+      }
+    },
+    {
+      "donor": "TX-B1",
+      "donor_site": "SITE-B",
+      "donor_status": "delivered",
+      "donor_location": "Columbus storage yard",
+      "recommendation": "BLOCKED",
+      "reason": "Available fault current at SWGR-A2: found 66.8 kA, required <= 65 kA (SWGR-A2 short-circuit rating)",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "FAIL",
+        "confidence": 0.95,
+        "summary": "TX-B1 cannot stand in for TX-A2's slot at SITE-A: 2 blocking issue(s). Worst: Available fault current at SWGR-A2: found 66.8 kA, required <= 65 kA (SWGR-A2 short-circuit rating). It matches on the headline ratings, so it looks like a twin, but it is not.",
+        "headline_match": true,
+        "blocking_issues": [
+          "Available fault current at SWGR-A2: found 66.8 kA, required <= 65 kA (SWGR-A2 short-circuit rating)",
+          "Percent impedance: found 4.5%, required 5.75% +/-7.5% (5.32 to 6.18%)"
+        ],
+        "checks": [
+          {
+            "check": "spec.kva",
+            "layer": "spec",
+            "title": "Rated power",
+            "status": "PASS",
+            "severity": "major",
+            "required": "2,500 kVA",
+            "actual": "2,500 kVA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 16,
+                "quote": "A. The transformer shall be rated 2500 kVA, ONAN."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 4,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "spec.primary_v",
+            "layer": "spec",
+            "title": "Primary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "13.8 kV",
+            "actual": "13.8 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 17,
+                "quote": "B. Primary voltage shall be 13.8 kV delta."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 5,
+                "quote": "HV (primary) winding: 13.8 kV delta, BIL 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.secondary_v",
+            "layer": "spec",
+            "title": "Secondary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 18,
+                "quote": "C. Secondary voltage shall be 480Y/277 V."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 6,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.impedance_pct",
+            "layer": "spec",
+            "title": "Percent impedance",
+            "status": "FAIL",
+            "severity": "major",
+            "required": "5.75% +/-7.5% (5.32 to 6.18%)",
+            "actual": "4.5%",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 19,
+                "quote": "D. Percent impedance shall be 5.75% with a tolerance of +/- 7.5% per IEEE C57.12.00."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 7,
+                "quote": "Impedance (%Z) at rated kVA, 85 C: 4.50 % (tested)"
+              }
+            ]
+          },
+          {
+            "check": "spec.bil_kv",
+            "layer": "spec",
+            "title": "Primary BIL",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 95 kV",
+            "actual": "95 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 20,
+                "quote": "E. Primary BIL shall be not less than 95 kV."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 5,
+                "quote": "HV (primary) winding: 13.8 kV delta, BIL 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.fluid",
+            "layer": "spec",
+            "title": "Insulating fluid",
+            "status": "PASS",
+            "severity": "major",
+            "required": "natural ester",
+            "actual": "natural ester",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 22,
+                "quote": "A. Insulating fluid shall be natural ester (FR3 or equal)."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 8,
+                "quote": "Insulating fluid: FR3 natural ester"
+              }
+            ]
+          },
+          {
+            "check": "spec.winding",
+            "layer": "spec",
+            "title": "Winding material",
+            "status": "PASS",
+            "severity": "minor",
+            "required": "copper",
+            "actual": "copper",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 23,
+                "quote": "B. Windings shall be copper."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 9,
+                "quote": "Winding material: copper (HV and LV)"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 100 in",
+            "actual": "94 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 24,
+                "quote": "C. Maximum width shall be 100 in."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 10,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.depth_in",
+            "layer": "spec",
+            "title": "Depth",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 92 in",
+            "actual": "86 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 25,
+                "quote": "D. Maximum depth shall be 92 in."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 10,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.height_in",
+            "layer": "spec",
+            "title": "Height",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 96 in",
+            "actual": "88 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 26,
+                "quote": "E. Maximum height shall be 96 in."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 10,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 18,000 lb",
+            "actual": "16,900 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 27,
+                "quote": "F. Maximum shipping weight shall be 18,000 lb (crane C-2 limit)."
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 11,
+                "quote": "Shipping weight: 16,900 lb"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Voltage into SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 480 V (SWGR-A2 rating)",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-B1.txt",
+                "line": 6,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 4,
+                "quote": "Rated voltage: 480 V, 3-phase, 4-wire, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Available fault current at SWGR-A2",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": "<= 65 kA (SWGR-A2 short-circuit rating)",
+            "actual": "66.8 kA",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A; I_SC = 3,007 A / (4.500% / 100) = 66.8 kA (infinite bus)",
+            "note": "TX-B1 would put 66.8 kA into SWGR-A2, which is rated 65 kA. Impedance used: tested impedance from the transformer's own document. Minimum impedance that keeps this within rating: 4.63%.",
+            "confidence": 0.81,
+            "sources": [
+              {
+                "doc": "TX-B1.txt",
+                "line": 4,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 6,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 7,
+                "quote": "Impedance (%Z) at rated kVA, 85 C: 4.50 % (tested)"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 7,
+                "quote": "Short-circuit current rating: 65 kA RMS symmetrical at 480 V"
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 9,
+                "quote": "A. Short-circuit design basis: maximum available fault current at the low-voltage switchgear shall be calculated on an infinite-bus basis (utility source impedance neglected)."
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 10,
+                "quote": "B. Maximum available fault current shall be calculated using the minimum transformer impedance permitted by paragraph 2.1.D."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Full-load current vs SWGR-A2 main bus",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 4,000 A",
+            "actual": "3,007 A",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A",
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-B1.txt",
+                "line": 4,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              },
+              {
+                "doc": "TX-B1.txt",
+                "line": 6,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 5,
+                "quote": "Main bus: 4000 A copper, silver-plated"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Engineer of record"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-16",
+          "p90": "2026-12-16"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 98,
+        "days_removed_basis": "P50",
+        "transit_days": 6,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 9
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-08-01",
+        "TX-A2_arrival_if_redirected_p90": "2027-07-06",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 3
+        }
+      }
+    },
+    {
+      "donor": "TX-C2",
+      "donor_site": "SITE-C",
+      "donor_status": "delivered",
+      "donor_location": "Reno storage yard",
+      "recommendation": "BLOCKED",
+      "reason": "Primary voltage: found 12.47 kV, required 13.8 kV",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "FAIL",
+        "confidence": 0.95,
+        "summary": "TX-C2 cannot stand in for TX-A2's slot at SITE-A: 1 blocking issue(s). Worst: Primary voltage: found 12.47 kV, required 13.8 kV.",
+        "headline_match": false,
+        "blocking_issues": [
+          "Primary voltage: found 12.47 kV, required 13.8 kV"
+        ],
+        "checks": [
+          {
+            "check": "spec.kva",
+            "layer": "spec",
+            "title": "Rated power",
+            "status": "PASS",
+            "severity": "major",
+            "required": "2,500 kVA",
+            "actual": "2,500 kVA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 16,
+                "quote": "A. The transformer shall be rated 2500 kVA, ONAN."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 3,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "spec.primary_v",
+            "layer": "spec",
+            "title": "Primary voltage",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": "13.8 kV",
+            "actual": "12.47 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 17,
+                "quote": "B. Primary voltage shall be 13.8 kV delta."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 4,
+                "quote": "HV (primary) winding: 12.47 kV grounded wye, BIL 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.secondary_v",
+            "layer": "spec",
+            "title": "Secondary voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 18,
+                "quote": "C. Secondary voltage shall be 480Y/277 V."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 5,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.impedance_pct",
+            "layer": "spec",
+            "title": "Percent impedance",
+            "status": "PASS",
+            "severity": "major",
+            "required": "5.75% +/-7.5% (5.32 to 6.18%)",
+            "actual": "5.75%",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 19,
+                "quote": "D. Percent impedance shall be 5.75% with a tolerance of +/- 7.5% per IEEE C57.12.00."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 6,
+                "quote": "Impedance (%Z) at rated kVA, 85 C: 5.75 % (tested)"
+              }
+            ]
+          },
+          {
+            "check": "spec.bil_kv",
+            "layer": "spec",
+            "title": "Primary BIL",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 95 kV",
+            "actual": "95 kV",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 20,
+                "quote": "E. Primary BIL shall be not less than 95 kV."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 4,
+                "quote": "HV (primary) winding: 12.47 kV grounded wye, BIL 95 kV"
+              }
+            ]
+          },
+          {
+            "check": "spec.fluid",
+            "layer": "spec",
+            "title": "Insulating fluid",
+            "status": "PASS",
+            "severity": "major",
+            "required": "natural ester",
+            "actual": "natural ester",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 22,
+                "quote": "A. Insulating fluid shall be natural ester (FR3 or equal)."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 7,
+                "quote": "Insulating fluid: FR3 natural ester"
+              }
+            ]
+          },
+          {
+            "check": "spec.winding",
+            "layer": "spec",
+            "title": "Winding material",
+            "status": "PASS",
+            "severity": "minor",
+            "required": "copper",
+            "actual": "copper",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 23,
+                "quote": "B. Windings shall be copper."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 8,
+                "quote": "Winding material: copper (HV and LV)"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 100 in",
+            "actual": "94 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 24,
+                "quote": "C. Maximum width shall be 100 in."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.depth_in",
+            "layer": "spec",
+            "title": "Depth",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 92 in",
+            "actual": "86 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 25,
+                "quote": "D. Maximum depth shall be 92 in."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.height_in",
+            "layer": "spec",
+            "title": "Height",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 96 in",
+            "actual": "88 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 26,
+                "quote": "E. Maximum height shall be 96 in."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 9,
+                "quote": "Dimensions (W x D x H): 94 x 86 x 88 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 18,000 lb",
+            "actual": "17,200 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 27,
+                "quote": "F. Maximum shipping weight shall be 18,000 lb (crane C-2 limit)."
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 10,
+                "quote": "Shipping weight: 17,200 lb"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Voltage into SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 480 V (SWGR-A2 rating)",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-C2.txt",
+                "line": 5,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 4,
+                "quote": "Rated voltage: 480 V, 3-phase, 4-wire, 60 Hz"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Available fault current at SWGR-A2",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 65 kA (SWGR-A2 short-circuit rating)",
+            "actual": "52.3 kA",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A; I_SC = 3,007 A / (5.750% / 100) = 52.3 kA (infinite bus)",
+            "note": "52.3 kA available vs 65 kA rating (20% margin). Impedance used: tested impedance from the transformer's own document. Minimum impedance that keeps this within rating: 4.63%.",
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-C2.txt",
+                "line": 3,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 5,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 6,
+                "quote": "Impedance (%Z) at rated kVA, 85 C: 5.75 % (tested)"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 7,
+                "quote": "Short-circuit current rating: 65 kA RMS symmetrical at 480 V"
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 9,
+                "quote": "A. Short-circuit design basis: maximum available fault current at the low-voltage switchgear shall be calculated on an infinite-bus basis (utility source impedance neglected)."
+              },
+              {
+                "doc": "SITE-A_26-12-19_transformers.txt",
+                "line": 10,
+                "quote": "B. Maximum available fault current shall be calculated using the minimum transformer impedance permitted by paragraph 2.1.D."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Full-load current vs SWGR-A2 main bus",
+            "status": "PASS",
+            "severity": "critical",
+            "required": "<= 4,000 A",
+            "actual": "3,007 A",
+            "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A",
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "TX-C2.txt",
+                "line": 3,
+                "quote": "Rated power: 2500 kVA ONAN, 3-phase, 60 Hz"
+              },
+              {
+                "doc": "TX-C2.txt",
+                "line": 5,
+                "quote": "LV (secondary) winding: 480Y/277 V, BIL 30 kV"
+              },
+              {
+                "doc": "SWGR-A2.txt",
+                "line": 5,
+                "quote": "Main bus: 4000 A copper, silver-plated"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Procurement lead"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-14",
+          "p90": "2026-12-14"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 98,
+        "days_removed_basis": "P50",
+        "transit_days": 4,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 12
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-09-01",
+        "TX-A2_arrival_if_redirected_p90": "2027-07-06",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 4
+        }
+      }
+    }
+  ],
+  "recommended": "TX-B3",
+  "needs_human": true,
+  "summary": "TX-A2 (Phoenix Campus Bldg 2 (fictional)) is forecast 98 days late at P50 ($36,750,000 if it is on the critical path). Checked 4 donor(s). Best: TX-B3 from SITE-B, which arrives 2027-01-29 at P50 (31 days before need) and removes 98 days of delay; SITE-B stays covered by taking TX-A2 (40 days to spare at P90). Blocked: TX-B1 (Available fault current at SWGR-A2: found 66.8 kA, required <= 65 kA (SWGR-A2 short-circuit rating)); TX-C2 (Primary voltage: found 12.47 kV, required 13.8 kV). Not worth it: TX-A1 (moves the delay: TX-A1's own slot at SITE-A would then be 139 days late at P90).",
+  "next_step": "A person approves the TX-B3 swap: the engineer of record signs off the Twin Check, then procurement changes the ship-to on TX-B3's PO and redirects TX-A2 to SITE-B. GearShift has not changed anything.",
+  "round_2": "Rebalancer: optimise swaps across the whole portfolio (chains of swaps), draft the PO changes and transfer notes, and re-plan as new slips arrive.",
+  "run_stats": {
+    "latency_ms": 17,
+    "donors_checked": 4
+  }
+}

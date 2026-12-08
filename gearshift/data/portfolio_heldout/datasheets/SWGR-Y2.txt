@@ -1,0 +1,8 @@
+VENDOR-GOLF (FICTIONAL) SWITCHGEAR TECHNICAL DATA
+Customer ref: SWGR-Y2 (Atlanta Campus West)
+Voltage rating 480VAC 3PH 4W
+Bus rating (main): 4,000 A
+Withstand / SCCR: 65kA @ 480V
+Dims: 190in W x 70in D x 92in H
+Weight approx. 4,300 kg
+Seismic: certified to IBC 2021 / ASCE 7-16

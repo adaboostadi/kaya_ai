@@ -1,0 +1,50 @@
+test_numbers_match_hand_calculation (test_gearshift.Electrical.test_numbers_match_hand_calculation) ... ok
+test_every_value_cites_a_real_line (test_gearshift.Extraction.test_every_value_cites_a_real_line) ... ok
+test_spec_requirements (test_gearshift.Extraction.test_spec_requirements) ... ok
+test_varied_formats (test_gearshift.Extraction.test_varied_formats) ... ok
+test_invented_quote_is_rejected (test_gearshift.LLMIsVerified.test_invented_quote_is_rejected) ... ok
+test_real_quote_is_accepted_and_parsed_by_code (test_gearshift.LLMIsVerified.test_real_quote_is_accepted_and_parsed_by_code) ... ok
+test_demo_portfolio (test_gearshift.Radar.test_demo_portfolio) ... ok
+test_demo (test_gearshift.Screen.test_demo) ... ok
+test_heldout (test_gearshift.Screen.test_heldout) ... ok
+test_good_donor_passes_with_tolerance_applied (test_gearshift.TwinCheck.test_good_donor_passes_with_tolerance_applied) ... ok
+test_heldout_switchgear_cases (test_gearshift.TwinCheck.test_heldout_switchgear_cases) ... ok
+test_lookalike_is_blocked_by_fault_current (test_gearshift.TwinCheck.test_lookalike_is_blocked_by_fault_current) ... ok
+test_raw_text_inputs_and_no_system_context (test_gearshift.TwinCheck.test_raw_text_inputs_and_no_system_context) ... ok
+test_same_unit_passes_at_its_own_site (test_gearshift.TwinCheck.test_same_unit_passes_at_its_own_site) ... ok
+test_voltage_mismatch (test_gearshift.TwinCheck.test_voltage_mismatch) ... ok
+test_catalog_list_is_not_read_as_a_rating (test_robustness.DocumentFormats.test_catalog_list_is_not_read_as_a_rating) ... ok
+test_default_tolerance_when_spec_is_silent (test_robustness.DocumentFormats.test_default_tolerance_when_spec_is_silent) ... ok
+test_dual_cooling_rating_uses_base_rating (test_robustness.DocumentFormats.test_dual_cooling_rating_uses_base_rating) ... ok
+test_label_and_value_on_separate_lines (test_robustness.DocumentFormats.test_label_and_value_on_separate_lines) ... ok
+test_only_document_files_are_opened (test_robustness.DocumentFormats.test_only_document_files_are_opened) ... ok
+test_spec_range_between (test_robustness.DocumentFormats.test_spec_range_between) ... ok
+test_table_style_datasheet (test_robustness.DocumentFormats.test_table_style_datasheet) ... ok
+test_type_detection_uses_title (test_robustness.DocumentFormats.test_type_detection_uses_title) ... ok
+test_type_mismatch_asks_a_person (test_robustness.DocumentFormats.test_type_mismatch_asks_a_person) ... ok
+test_voltage_formats (test_robustness.DocumentFormats.test_voltage_formats) ... ok
+test_anthropic_request_and_parsing (test_robustness.LLMOverHTTP.test_anthropic_request_and_parsing) ... ok
+test_api_error_is_recorded_not_raised (test_robustness.LLMOverHTTP.test_api_error_is_recorded_not_raised) ... ok
+test_openai_compatible_request_and_fenced_json (test_robustness.LLMOverHTTP.test_openai_compatible_request_and_fenced_json) ... ok
+test_unreachable_api_is_recorded_not_raised (test_robustness.LLMOverHTTP.test_unreachable_api_is_recorded_not_raised) ... ok
+test_eaton_outline_drawing_block (test_robustness.RealPublicFormats.test_eaton_outline_drawing_block) ... ok
+test_iec_catalog_option_lists_are_not_guessed (test_robustness.RealPublicFormats.test_iec_catalog_option_lists_are_not_guessed) ... ok
+test_real_documents_end_to_end (test_robustness.RealPublicFormats.test_real_documents_end_to_end) ... ok
+test_thousands_separators_in_voltages (test_robustness.RealPublicFormats.test_thousands_separators_in_voltages) ... ok
+test_university_spec_section (test_robustness.RealPublicFormats.test_university_spec_section) ... ok
+test_at_risk_unit_is_valued_on_p90 (test_robustness.RealWorldData.test_at_risk_unit_is_valued_on_p90) ... ok
+test_excel_style_csv (test_robustness.RealWorldData.test_excel_style_csv) ... ok
+test_missing_promised_date_is_unknown_not_a_crash (test_robustness.RealWorldData.test_missing_promised_date_is_unknown_not_a_crash) ... ok
+test_p6_dates_and_ambiguous_dates (test_robustness.RealWorldData.test_p6_dates_and_ambiguous_dates) ... ok
+test_shipped_donor_is_screened (test_robustness.RealWorldData.test_shipped_donor_is_screened) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.601s
+
+OK
+152 values re-derived independently; 0 disagreement(s)
+tools: ['slip_radar', 'twin_check', 'screen_donors']
+slip_radar: ['TX-A2'] ['TX-C2', 'TX-B1', 'SWGR-B1', 'TX-B3', 'SWGR-A2', 'TX-A1'] 0.00s
+screen_donors: TX-B3 [('TX-B3', 'PROPOSE'), ('TX-A1', 'NOT_WORTH_IT'), ('TX-B1', 'BLOCKED'), ('TX-C2', 'BLOCKED')] 0.02s
+twin_check: FAIL 0.95 TX-B1 cannot stand in for the slot specified in SITE-A_26-12-19_transformers: 2 blocking issue(s). Worst: Available faul
+bad input: FileNotFoundError: document not found: missing.txt

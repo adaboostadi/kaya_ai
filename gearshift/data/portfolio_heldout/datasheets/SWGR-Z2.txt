@@ -1,0 +1,8 @@
+VENDOR-HOTEL (FICTIONAL) - LV SWITCHGEAR SUBMITTAL
+Reference: SWGR-Z2, Quincy Bldg 4
+System voltage: 480 V
+Main bus ampacity: 4000 A
+Short circuit rating: 85 kA
+Width 176 in; depth 72 in; height 90 in
+Shipping weight: 9,300 lb
+Seismic qualification: not included

@@ -1,0 +1,12 @@
+location,project_id,transit_days
+"Vendor-Golf plant, Greenville SC",SITE-X,5
+"Vendor-Golf plant, Greenville SC",SITE-Y,2
+"Vendor-Golf plant, Greenville SC",SITE-Z,8
+"Vendor-Hotel plant, Nashville TN",SITE-X,4
+"Vendor-Hotel plant, Nashville TN",SITE-Y,2
+"Vendor-Hotel plant, Nashville TN",SITE-Z,8
+Atlanta warehouse,SITE-X,3
+Atlanta warehouse,SITE-Y,1
+Quincy laydown,SITE-X,6
+Quincy laydown,SITE-Z,0
+Dallas site laydown,SITE-X,0

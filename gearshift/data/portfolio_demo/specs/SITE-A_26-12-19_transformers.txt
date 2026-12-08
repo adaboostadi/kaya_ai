@@ -1,0 +1,29 @@
+SITE A - PHOENIX CAMPUS BLDG 2 (FICTIONAL PROJECT - SAMPLE DATA)
+SECTION 26 12 19 - PAD-MOUNTED, LIQUID-FILLED, MEDIUM-VOLTAGE TRANSFORMERS
+Applies to tags: TX-A1, TX-A2
+
+PART 1 - GENERAL
+1.1 SUMMARY
+A. This section covers three-phase pad-mounted transformers that feed the low-voltage switchgear lineups SWGR-A1 and SWGR-A2.
+1.2 DESIGN BASIS
+A. Short-circuit design basis: maximum available fault current at the low-voltage switchgear shall be calculated on an infinite-bus basis (utility source impedance neglected).
+B. Maximum available fault current shall be calculated using the minimum transformer impedance permitted by paragraph 2.1.D.
+1.3 SEISMIC
+A. Seismic certification is not required for this site (Seismic Design Category A).
+
+PART 2 - PRODUCTS
+2.1 RATINGS
+A. The transformer shall be rated 2500 kVA, ONAN.
+B. Primary voltage shall be 13.8 kV delta.
+C. Secondary voltage shall be 480Y/277 V.
+D. Percent impedance shall be 5.75% with a tolerance of +/- 7.5% per IEEE C57.12.00.
+E. Primary BIL shall be not less than 95 kV.
+2.2 CONSTRUCTION
+A. Insulating fluid shall be natural ester (FR3 or equal).
+B. Windings shall be copper.
+C. Maximum width shall be 100 in.
+D. Maximum depth shall be 92 in.
+E. Maximum height shall be 96 in.
+F. Maximum shipping weight shall be 18,000 lb (crane C-2 limit).
+
+END OF SECTION

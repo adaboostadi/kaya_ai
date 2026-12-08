@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gearshift"
+version = "0.1.0"
+description = "Procurement specialists (MCP) that find long-lead equipment you already own and check it is safe to swap"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]>=1.2", "pypdf>=4.0"]
+
+[project.scripts]
+gearshift = "gearshift.__main__:main"
+gearshift-mcp = "gearshift.server:main"
+
+[tool.setuptools]
+packages = ["gearshift"]

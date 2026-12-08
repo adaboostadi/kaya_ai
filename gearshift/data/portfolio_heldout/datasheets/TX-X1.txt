@@ -1,0 +1,7 @@
+VENDOR-INDIA (FICTIONAL) TRANSFORMER DATA - SITE X
+Unit: TX-X1 | Status: delivered 2026-10-09
+Nameplate rating ........ 3,000 kVA
+Voltages ................ 13.2 kV Delta - 480Y/277 V
+Impedance ............... 5.75 % (nominal)
+BIL (HV/LV) ............. 95 kV / 30 kV
+Cooling ................. ONAN, mineral oil

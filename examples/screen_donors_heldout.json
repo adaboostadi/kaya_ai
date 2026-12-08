@@ -1,0 +1,1487 @@
+{
+  "tool": "screen_donors",
+  "version": "0.1.0",
+  "as_of": "2026-12-08",
+  "late_unit": {
+    "unit_id": "SWGR-X1",
+    "project_id": "SITE-X",
+    "site": "Dallas Hall 1 (fictional)",
+    "tag": "SWGR-X1",
+    "equipment_type": "switchgear",
+    "description": "480 V 4000 A switchgear lineup",
+    "vendor": "Vendor-Golf",
+    "po_number": "PO-X-601",
+    "status": "in_fabrication",
+    "location": "Vendor-Golf plant, Greenville SC",
+    "need_on_site": "2027-04-12",
+    "ship": {
+      "p50": "2027-06-25",
+      "p90": "2027-07-26"
+    },
+    "forecast_arrival": {
+      "p50": "2027-06-30",
+      "p90": "2027-07-31",
+      "basis": "promised ship 2027-06-14 + vendor slip P50 11 d / P90 42 d (this vendor, this equipment type, n=11) + 5 d transit",
+      "confidence": 0.8
+    },
+    "float_days": {
+      "p50": -79,
+      "p90": -110
+    },
+    "risk": "LATE",
+    "days_late": {
+      "p50": 79,
+      "p90": 110
+    },
+    "delay_cost_usd": {
+      "p50": 33180000,
+      "p90": 46200000
+    },
+    "cost_of_delay_usd_per_day": 420000.0,
+    "spare_days": -110,
+    "donor_candidate": false,
+    "datasheet": null,
+    "slot_spec": "specs/SITE-X_26-23-00_switchgear.txt",
+    "feeds": [],
+    "fed_by": [
+      "TX-X1"
+    ],
+    "assumptions": [],
+    "sources": [
+      {
+        "doc": "equipment_register.csv",
+        "row": 3
+      },
+      {
+        "doc": "projects.csv",
+        "row": 2
+      },
+      {
+        "doc": "lanes.csv",
+        "row": 2
+      },
+      {
+        "doc": "delivery_history.csv",
+        "rows": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  "approval_required": true,
+  "actions_taken": [],
+  "options": [
+    {
+      "donor": "SWGR-Z1",
+      "donor_site": "SITE-Z",
+      "donor_status": "delivered",
+      "donor_location": "Quincy laydown",
+      "recommendation": "PROPOSE",
+      "reason": "arrives 2026-12-16 at P50 (117 days before need) and removes 79 days of delay; SITE-Z stays covered by taking SWGR-X1 (90 days to spare at P90)",
+      "value_usd": 33180000,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "PASS",
+        "confidence": 0.8,
+        "summary": "SWGR-Z1 can stand in for SWGR-X1's slot at SITE-X: 9 of 9 checks pass.",
+        "headline_match": true,
+        "blocking_issues": [],
+        "checks": [
+          {
+            "check": "spec.voltage_v",
+            "layer": "spec",
+            "title": "Rated voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 13,
+                "quote": "A. Rated voltage shall be 480 V, 3-phase, 4-wire."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              }
+            ]
+          },
+          {
+            "check": "spec.main_bus_a",
+            "layer": "spec",
+            "title": "Main bus rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 4,000 A",
+            "actual": "4,000 A",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 14,
+                "quote": "B. Main bus shall be rated not less than 4000 A."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              }
+            ]
+          },
+          {
+            "check": "spec.sccr_ka",
+            "layer": "spec",
+            "title": "Short-circuit rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 85 kA",
+            "actual": "100 kA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 15,
+                "quote": "C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 5,
+                "quote": "Withstand / SCCR: 100kA @ 480V"
+              }
+            ]
+          },
+          {
+            "check": "spec.seismic",
+            "layer": "spec",
+            "title": "Seismic certification",
+            "status": "PASS",
+            "severity": "major",
+            "required": "must be provided",
+            "actual": "provided",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 9,
+                "quote": "A. Seismic certification shall be provided per IBC 2021 for all switchgear."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 8,
+                "quote": "Seismic: certified to IBC 2021 / ASCE 7-16"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 200 in",
+            "actual": "190 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 17,
+                "quote": "A. Maximum lineup width shall be 200 in."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 6,
+                "quote": "Dims: 190in W x 70in D x 92in H"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 12,000 lb",
+            "actual": "9,810.6 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 18,
+                "quote": "B. Maximum shipping weight shall be 12,000 lb."
+              },
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 7,
+                "quote": "Weight approx. 4,450 kg"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Rating vs TX-X1 secondary",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Short-circuit rating vs fault current from TX-X1",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 67.8 kA",
+            "actual": "100 kA",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A; I_SC = 3,608 A / (5.319% / 100) = 67.8 kA (infinite bus)",
+            "note": "67.8 kA available vs 100 kA rating (32% margin). Impedance used: nominal 5.75% less the 7.5% tolerance, as the spec's design basis requires.",
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 5,
+                "quote": "Withstand / SCCR: 100kA @ 480V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 5,
+                "quote": "Impedance ............... 5.75 % (nominal)"
+              },
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 7,
+                "quote": "A. Maximum available fault current at SWGR-X1 shall be calculated on an infinite-bus basis using the upstream transformer TX-X1 at its minimum impedance (nominal impedance less a 7.5% tolerance)."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Main bus vs TX-X1 full-load current",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 3,608 A",
+            "actual": "4,000 A",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A",
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z1.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Procurement lead"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-16",
+          "p90": "2026-12-16"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 79,
+        "days_removed_basis": "P50",
+        "transit_days": 6,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 10
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-11-01",
+        "SWGR-X1_arrival_if_redirected_p90": "2027-08-03",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 4
+        }
+      }
+    },
+    {
+      "donor": "SWGR-Z3",
+      "donor_site": "SITE-Z",
+      "donor_status": "delivered",
+      "donor_location": "Quincy laydown",
+      "recommendation": "HOLD",
+      "reason": "SWGR-Z3 for SWGR-X1's slot at SITE-X: cannot decide. Missing: Short-circuit rating, Short-circuit rating vs fault current from TX-X1. A person must get the data or review it.",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.4,
+      "twin_check": {
+        "verdict": "NEEDS_HUMAN",
+        "confidence": 0.4,
+        "summary": "SWGR-Z3 for SWGR-X1's slot at SITE-X: cannot decide. Missing: Short-circuit rating, Short-circuit rating vs fault current from TX-X1. A person must get the data or review it.",
+        "headline_match": true,
+        "blocking_issues": [],
+        "checks": [
+          {
+            "check": "spec.voltage_v",
+            "layer": "spec",
+            "title": "Rated voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 13,
+                "quote": "A. Rated voltage shall be 480 V, 3-phase, 4-wire."
+              },
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              }
+            ]
+          },
+          {
+            "check": "spec.main_bus_a",
+            "layer": "spec",
+            "title": "Main bus rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 4,000 A",
+            "actual": "4,000 A",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 14,
+                "quote": "B. Main bus shall be rated not less than 4000 A."
+              },
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              }
+            ]
+          },
+          {
+            "check": "spec.sccr_ka",
+            "layer": "spec",
+            "title": "Short-circuit rating",
+            "status": "UNKNOWN",
+            "severity": "critical",
+            "required": ">= 85 kA",
+            "actual": null,
+            "math": null,
+            "note": "not stated in the candidate's document",
+            "confidence": 0.5,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 15,
+                "quote": "C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical."
+              }
+            ]
+          },
+          {
+            "check": "spec.seismic",
+            "layer": "spec",
+            "title": "Seismic certification",
+            "status": "PASS",
+            "severity": "major",
+            "required": "must be provided",
+            "actual": "provided",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 9,
+                "quote": "A. Seismic certification shall be provided per IBC 2021 for all switchgear."
+              },
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 7,
+                "quote": "Seismic: certified to IBC 2021 / ASCE 7-16"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 200 in",
+            "actual": "190 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 17,
+                "quote": "A. Maximum lineup width shall be 200 in."
+              },
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 5,
+                "quote": "Dims: 190in W x 70in D x 92in H"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 12,000 lb",
+            "actual": "9,700.3 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 18,
+                "quote": "B. Maximum shipping weight shall be 12,000 lb."
+              },
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 6,
+                "quote": "Weight approx. 4,400 kg"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Rating vs TX-X1 secondary",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Short-circuit rating vs fault current from TX-X1",
+            "status": "UNKNOWN",
+            "severity": "critical",
+            "required": null,
+            "actual": null,
+            "math": null,
+            "note": "cannot compute; missing candidate short-circuit rating",
+            "confidence": 0.4,
+            "sources": [
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 5,
+                "quote": "Impedance ............... 5.75 % (nominal)"
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Main bus vs TX-X1 full-load current",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 3,608 A",
+            "actual": "4,000 A",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A",
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z3.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Engineer of record"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-16",
+          "p90": "2026-12-16"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 79,
+        "days_removed_basis": "P50",
+        "transit_days": 6,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 10
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-12-01",
+        "SWGR-X1_arrival_if_redirected_p90": "2027-08-03",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 4
+        }
+      }
+    },
+    {
+      "donor": "SWGR-Z2",
+      "donor_site": "SITE-Z",
+      "donor_status": "delivered",
+      "donor_location": "Quincy laydown",
+      "recommendation": "BLOCKED",
+      "reason": "Seismic certification: not provided (the spec requires it)",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "FAIL",
+        "confidence": 0.95,
+        "summary": "SWGR-Z2 cannot stand in for SWGR-X1's slot at SITE-X: 1 blocking issue(s). Worst: Seismic certification: not provided (the spec requires it). It matches on the headline ratings, so it looks like a twin, but it is not.",
+        "headline_match": true,
+        "blocking_issues": [
+          "Seismic certification: not provided (the spec requires it)"
+        ],
+        "checks": [
+          {
+            "check": "spec.voltage_v",
+            "layer": "spec",
+            "title": "Rated voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 13,
+                "quote": "A. Rated voltage shall be 480 V, 3-phase, 4-wire."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 3,
+                "quote": "System voltage: 480 V"
+              }
+            ]
+          },
+          {
+            "check": "spec.main_bus_a",
+            "layer": "spec",
+            "title": "Main bus rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 4,000 A",
+            "actual": "4,000 A",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 14,
+                "quote": "B. Main bus shall be rated not less than 4000 A."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 4,
+                "quote": "Main bus ampacity: 4000 A"
+              }
+            ]
+          },
+          {
+            "check": "spec.sccr_ka",
+            "layer": "spec",
+            "title": "Short-circuit rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 85 kA",
+            "actual": "85 kA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 15,
+                "quote": "C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 5,
+                "quote": "Short circuit rating: 85 kA"
+              }
+            ]
+          },
+          {
+            "check": "spec.seismic",
+            "layer": "spec",
+            "title": "Seismic certification",
+            "status": "FAIL",
+            "severity": "major",
+            "required": "must be provided",
+            "actual": "not provided",
+            "math": null,
+            "note": "spec requires it; candidate document says it is not provided",
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 9,
+                "quote": "A. Seismic certification shall be provided per IBC 2021 for all switchgear."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 8,
+                "quote": "Seismic qualification: not included"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 200 in",
+            "actual": "176 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 17,
+                "quote": "A. Maximum lineup width shall be 200 in."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 6,
+                "quote": "Width 176 in; depth 72 in; height 90 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 12,000 lb",
+            "actual": "9,300 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 18,
+                "quote": "B. Maximum shipping weight shall be 12,000 lb."
+              },
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 7,
+                "quote": "Shipping weight: 9,300 lb"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Rating vs TX-X1 secondary",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 3,
+                "quote": "System voltage: 480 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Short-circuit rating vs fault current from TX-X1",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 67.8 kA",
+            "actual": "85 kA",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A; I_SC = 3,608 A / (5.319% / 100) = 67.8 kA (infinite bus)",
+            "note": "67.8 kA available vs 85 kA rating (20% margin). Impedance used: nominal 5.75% less the 7.5% tolerance, as the spec's design basis requires.",
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 5,
+                "quote": "Short circuit rating: 85 kA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 5,
+                "quote": "Impedance ............... 5.75 % (nominal)"
+              },
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 7,
+                "quote": "A. Maximum available fault current at SWGR-X1 shall be calculated on an infinite-bus basis using the upstream transformer TX-X1 at its minimum impedance (nominal impedance less a 7.5% tolerance)."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Main bus vs TX-X1 full-load current",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 3,608 A",
+            "actual": "4,000 A",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A",
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Z2.txt",
+                "line": 4,
+                "quote": "Main bus ampacity: 4000 A"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Procurement lead"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-16",
+          "p90": "2026-12-16"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 79,
+        "days_removed_basis": "P50",
+        "transit_days": 6,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 10
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-11-15",
+        "SWGR-X1_arrival_if_redirected_p90": "2027-08-03",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 4
+        }
+      }
+    },
+    {
+      "donor": "SWGR-Y2",
+      "donor_site": "SITE-Y",
+      "donor_status": "delivered",
+      "donor_location": "Atlanta warehouse",
+      "recommendation": "BLOCKED",
+      "reason": "Short-circuit rating vs fault current from TX-X1: found 65 kA, required >= 67.8 kA",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.8,
+      "twin_check": {
+        "verdict": "FAIL",
+        "confidence": 0.95,
+        "summary": "SWGR-Y2 cannot stand in for SWGR-X1's slot at SITE-X: 2 blocking issue(s). Worst: Short-circuit rating vs fault current from TX-X1: found 65 kA, required >= 67.8 kA. It matches on the headline ratings, so it looks like a twin, but it is not.",
+        "headline_match": true,
+        "blocking_issues": [
+          "Short-circuit rating vs fault current from TX-X1: found 65 kA, required >= 67.8 kA",
+          "Short-circuit rating: found 65 kA, required >= 85 kA"
+        ],
+        "checks": [
+          {
+            "check": "spec.voltage_v",
+            "layer": "spec",
+            "title": "Rated voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 13,
+                "quote": "A. Rated voltage shall be 480 V, 3-phase, 4-wire."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              }
+            ]
+          },
+          {
+            "check": "spec.main_bus_a",
+            "layer": "spec",
+            "title": "Main bus rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 4,000 A",
+            "actual": "4,000 A",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 14,
+                "quote": "B. Main bus shall be rated not less than 4000 A."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              }
+            ]
+          },
+          {
+            "check": "spec.sccr_ka",
+            "layer": "spec",
+            "title": "Short-circuit rating",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": ">= 85 kA",
+            "actual": "65 kA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 15,
+                "quote": "C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 5,
+                "quote": "Withstand / SCCR: 65kA @ 480V"
+              }
+            ]
+          },
+          {
+            "check": "spec.seismic",
+            "layer": "spec",
+            "title": "Seismic certification",
+            "status": "PASS",
+            "severity": "major",
+            "required": "must be provided",
+            "actual": "provided",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 9,
+                "quote": "A. Seismic certification shall be provided per IBC 2021 for all switchgear."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 8,
+                "quote": "Seismic: certified to IBC 2021 / ASCE 7-16"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 200 in",
+            "actual": "190 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 17,
+                "quote": "A. Maximum lineup width shall be 200 in."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 6,
+                "quote": "Dims: 190in W x 70in D x 92in H"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 12,000 lb",
+            "actual": "9,479.9 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 18,
+                "quote": "B. Maximum shipping weight shall be 12,000 lb."
+              },
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 7,
+                "quote": "Weight approx. 4,300 kg"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Rating vs TX-X1 secondary",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 3,
+                "quote": "Voltage rating 480VAC 3PH 4W"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Short-circuit rating vs fault current from TX-X1",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": ">= 67.8 kA",
+            "actual": "65 kA",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A; I_SC = 3,608 A / (5.319% / 100) = 67.8 kA (infinite bus)",
+            "note": "TX-X1 can deliver 67.8 kA; SWGR-Y2 is rated 65 kA. Impedance used: nominal 5.75% less the 7.5% tolerance, as the spec's design basis requires.",
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 5,
+                "quote": "Withstand / SCCR: 65kA @ 480V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 5,
+                "quote": "Impedance ............... 5.75 % (nominal)"
+              },
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 7,
+                "quote": "A. Maximum available fault current at SWGR-X1 shall be calculated on an infinite-bus basis using the upstream transformer TX-X1 at its minimum impedance (nominal impedance less a 7.5% tolerance)."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Main bus vs TX-X1 full-load current",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 3,608 A",
+            "actual": "4,000 A",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A",
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y2.txt",
+                "line": 4,
+                "quote": "Bus rating (main): 4,000 A"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Engineer of record"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2026-12-13",
+          "p90": "2026-12-13"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 79,
+        "days_removed_basis": "P50",
+        "transit_days": 3,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 8
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-09-20",
+        "SWGR-X1_arrival_if_redirected_p90": "2027-07-28",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 3
+        }
+      }
+    },
+    {
+      "donor": "SWGR-Y3",
+      "donor_site": "SITE-Y",
+      "donor_status": "in_fabrication",
+      "donor_location": "Vendor-Hotel plant, Nashville TN",
+      "recommendation": "BLOCKED",
+      "reason": "Main bus vs TX-X1 full-load current: found 3,200 A, required >= 3,608 A",
+      "value_usd": 0,
+      "value_basis": "P50 days of delay removed x site cost of delay, minus any shortfall at the donor's site",
+      "confidence": 0.65,
+      "twin_check": {
+        "verdict": "FAIL",
+        "confidence": 0.95,
+        "summary": "SWGR-Y3 cannot stand in for SWGR-X1's slot at SITE-X: 2 blocking issue(s). Worst: Main bus vs TX-X1 full-load current: found 3,200 A, required >= 3,608 A.",
+        "headline_match": false,
+        "blocking_issues": [
+          "Main bus vs TX-X1 full-load current: found 3,200 A, required >= 3,608 A",
+          "Main bus rating: found 3,200 A, required >= 4,000 A"
+        ],
+        "checks": [
+          {
+            "check": "spec.voltage_v",
+            "layer": "spec",
+            "title": "Rated voltage",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 13,
+                "quote": "A. Rated voltage shall be 480 V, 3-phase, 4-wire."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 3,
+                "quote": "System voltage: 480 V"
+              }
+            ]
+          },
+          {
+            "check": "spec.main_bus_a",
+            "layer": "spec",
+            "title": "Main bus rating",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": ">= 4,000 A",
+            "actual": "3,200 A",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 14,
+                "quote": "B. Main bus shall be rated not less than 4000 A."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 4,
+                "quote": "Main bus ampacity: 3200 A"
+              }
+            ]
+          },
+          {
+            "check": "spec.sccr_ka",
+            "layer": "spec",
+            "title": "Short-circuit rating",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 85 kA",
+            "actual": "100 kA",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 15,
+                "quote": "C. Short-circuit current rating shall be not less than 85 kA RMS symmetrical."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 5,
+                "quote": "Short circuit rating: 100 kA"
+              }
+            ]
+          },
+          {
+            "check": "spec.seismic",
+            "layer": "spec",
+            "title": "Seismic certification",
+            "status": "PASS",
+            "severity": "major",
+            "required": "must be provided",
+            "actual": "provided",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 9,
+                "quote": "A. Seismic certification shall be provided per IBC 2021 for all switchgear."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 8,
+                "quote": "Seismic qualification: IBC 2021 certified"
+              }
+            ]
+          },
+          {
+            "check": "spec.width_in",
+            "layer": "spec",
+            "title": "Width",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 200 in",
+            "actual": "168 in",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 17,
+                "quote": "A. Maximum lineup width shall be 200 in."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 6,
+                "quote": "Width 168 in; depth 72 in; height 90 in"
+              }
+            ]
+          },
+          {
+            "check": "spec.weight_lb",
+            "layer": "spec",
+            "title": "Shipping weight",
+            "status": "PASS",
+            "severity": "major",
+            "required": "<= 12,000 lb",
+            "actual": "8,900 lb",
+            "math": null,
+            "note": null,
+            "confidence": 0.95,
+            "sources": [
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 18,
+                "quote": "B. Maximum shipping weight shall be 12,000 lb."
+              },
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 7,
+                "quote": "Shipping weight: 8,900 lb"
+              }
+            ]
+          },
+          {
+            "check": "system.voltage",
+            "layer": "system",
+            "title": "Rating vs TX-X1 secondary",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 480 V",
+            "actual": "480 V",
+            "math": null,
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 3,
+                "quote": "System voltage: 480 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          },
+          {
+            "check": "system.fault_current",
+            "layer": "system",
+            "title": "Short-circuit rating vs fault current from TX-X1",
+            "status": "PASS",
+            "severity": "critical",
+            "required": ">= 67.8 kA",
+            "actual": "100 kA",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A; I_SC = 3,608 A / (5.319% / 100) = 67.8 kA (infinite bus)",
+            "note": "67.8 kA available vs 100 kA rating (32% margin). Impedance used: nominal 5.75% less the 7.5% tolerance, as the spec's design basis requires.",
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 5,
+                "quote": "Short circuit rating: 100 kA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 5,
+                "quote": "Impedance ............... 5.75 % (nominal)"
+              },
+              {
+                "doc": "SITE-X_26-23-00_switchgear.txt",
+                "line": 7,
+                "quote": "A. Maximum available fault current at SWGR-X1 shall be calculated on an infinite-bus basis using the upstream transformer TX-X1 at its minimum impedance (nominal impedance less a 7.5% tolerance)."
+              }
+            ]
+          },
+          {
+            "check": "system.ampacity",
+            "layer": "system",
+            "title": "Main bus vs TX-X1 full-load current",
+            "status": "FAIL",
+            "severity": "critical",
+            "required": ">= 3,608 A",
+            "actual": "3,200 A",
+            "math": "I_FL = 3,000 kVA x 1000 / (1.732 x 480 V) = 3,608 A",
+            "note": null,
+            "confidence": 0.8,
+            "sources": [
+              {
+                "doc": "SWGR-Y3.txt",
+                "line": 4,
+                "quote": "Main bus ampacity: 3200 A"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 3,
+                "quote": "Nameplate rating ........ 3,000 kVA"
+              },
+              {
+                "doc": "TX-X1.txt",
+                "line": 4,
+                "quote": "Voltages ................ 13.2 kV Delta - 480Y/277 V"
+              }
+            ]
+          }
+        ],
+        "decision_owner": "Engineer of record"
+      },
+      "timing": {
+        "arrival_at_need_site": {
+          "p50": "2027-02-04",
+          "p90": "2027-02-12"
+        },
+        "covers_need_date_at_p90": true,
+        "days_of_delay_removed": 79,
+        "days_removed_basis": "P50",
+        "transit_days": 4,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 5
+        }
+      },
+      "donor_home_site": {
+        "needs_unit_by": "2027-10-05",
+        "SWGR-X1_arrival_if_redirected_p90": "2027-07-28",
+        "shortfall_days_p90": 0,
+        "transit_source": {
+          "doc": "lanes.csv",
+          "row": 3
+        }
+      }
+    }
+  ],
+  "recommended": "SWGR-Z1",
+  "needs_human": true,
+  "summary": "SWGR-X1 (Dallas Hall 1 (fictional)) is forecast 79 days late at P50 ($33,180,000 if it is on the critical path). Checked 5 donor(s). Best: SWGR-Z1 from SITE-Z, which arrives 2026-12-16 at P50 (117 days before need) and removes 79 days of delay; SITE-Z stays covered by taking SWGR-X1 (90 days to spare at P90). Blocked: SWGR-Z2 (Seismic certification: not provided (the spec requires it)); SWGR-Y2 (Short-circuit rating vs fault current from TX-X1: found 65 kA, required >= 67.8 kA); SWGR-Y3 (Main bus vs TX-X1 full-load current: found 3,200 A, required >= 3,608 A). On hold for missing data: SWGR-Z3.",
+  "next_step": "A person approves the SWGR-Z1 swap: the engineer of record signs off the Twin Check, then procurement changes the ship-to on SWGR-Z1's PO and redirects SWGR-X1 to SITE-Z. GearShift has not changed anything.",
+  "round_2": "Rebalancer: optimise swaps across the whole portfolio (chains of swaps), draft the PO changes and transfer notes, and re-plan as new slips arrive.",
+  "run_stats": {
+    "latency_ms": 13,
+    "donors_checked": 5
+  }
+}

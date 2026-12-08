@@ -1,0 +1,11 @@
+VENDOR-ECHO (FICTIONAL) - TRANSFORMER PRODUCT DATA (APPROVED SUBMITTAL, SITE B)
+Customer tag: TX-B3   PO: PO-B-2103   Status: in fabrication, ship date 2027-01-18
+Rating: 2500 kVA, ONAN, 65 C rise
+Primary voltage: 13800 V delta, 95 kV BIL
+Secondary voltage: 480Y/277 V
+Percent impedance: 5.75 % nominal (design value; IEEE tolerance applies)
+Dielectric fluid: natural ester (FR3)
+Conductor: copper windings
+Outline dimensions: width 92 in, depth 84 in, height 86 in
+Approximate weight: 7,350 kg
+Seismic: IBC 2021 certified (Sds 1.0)

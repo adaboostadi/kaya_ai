@@ -1,0 +1,11 @@
+VENDOR-ALPHA (FICTIONAL) - TRANSFORMER SUBMITTAL (APPROVED) - SITE A
+Tag: TX-A1   PO: PO-A-1101   Status: delivered 2026-09-18, stored at Phoenix site laydown
+kVA rating: 2500 kVA ONAN
+Primary: 13.8 kV delta; Primary BIL: 95 kV
+Secondary: 480Y/277 V
+Impedance: 5.82% (tested, factory test report TR-A-1101)
+Fluid: natural ester (FR3)
+Windings: copper
+Dimensions (W x D x H): 96 x 88 x 90 in
+Weight: 17,400 lb
+Seismic certification: not included

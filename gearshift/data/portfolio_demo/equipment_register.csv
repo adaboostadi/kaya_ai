@@ -1,0 +1,10 @@
+unit_id,project_id,tag,equipment_type,description,vendor,po_number,status,promised_ship_date,actual_ship_date,delivered_date,location,need_on_site_date,datasheet,slot_spec,feeds,fed_by
+TX-A1,SITE-A,TX-A1,transformer,2500 kVA pad-mount 13.8 kV - 480Y/277 V,Vendor-Alpha,PO-A-1101,delivered,2026-09-10,2026-09-12,2026-09-18,Phoenix site laydown,2027-02-15,datasheets/TX-A1.txt,specs/SITE-A_26-12-19_transformers.txt,SWGR-A1,
+TX-A2,SITE-A,TX-A2,transformer,2500 kVA pad-mount 13.8 kV - 480Y/277 V,Vendor-Alpha,PO-A-1102,in_fabrication,2027-05-24,,,"Vendor-Alpha factory, Monterrey MX",2027-03-01,datasheets/TX-A2.txt,specs/SITE-A_26-12-19_transformers.txt,SWGR-A2,
+SWGR-A2,SITE-A,SWGR-A2,switchgear,480 V 4000 A low-voltage switchgear,Vendor-Charlie,PO-A-1201,delivered,2026-11-10,2026-11-12,2026-11-20,Phoenix site laydown,2027-03-15,datasheets/SWGR-A2.txt,,,TX-A2
+GEN-A1,SITE-A,GEN-A1,generator,2.5 MW diesel standby generator,Vendor-Delta,PO-A-1301,in_fabrication,2027-03-22,,,"Vendor-Delta factory, Lafayette IN",2027-04-01,,,,
+TX-B1,SITE-B,TX-B1,transformer,2500 kVA pad-mount 13.8 kV - 480Y/277 V,Vendor-Bravo,PO-B-2101,delivered,2026-10-05,2026-10-07,2026-10-15,Columbus storage yard,2027-08-01,datasheets/TX-B1.txt,specs/SITE-B_26-12-19_transformers.txt,SWGR-B1,
+TX-B3,SITE-B,TX-B3,transformer,2500 kVA pad-mount 13.8 kV - 480Y/277 V,Vendor-Echo,PO-B-2103,in_fabrication,2027-01-18,,,"Vendor-Echo factory, Houston TX",2027-08-15,datasheets/TX-B3.txt,specs/SITE-B_26-12-19_transformers.txt,SWGR-B3,
+SWGR-B1,SITE-B,SWGR-B1,switchgear,480 V 4000 A low-voltage switchgear,Vendor-Charlie,PO-B-2201,delivered,2026-09-01,2026-09-03,2026-09-10,Columbus storage yard,2027-08-01,datasheets/SWGR-B1.txt,,,TX-B1
+TX-C1,SITE-C,TX-C1,transformer,2500 kVA pad-mount 12.47 kV - 480Y/277 V,Vendor-Alpha,PO-C-3101,shipped,2026-12-01,2026-12-03,,"Vendor-Alpha factory, Monterrey MX",2027-01-20,,,SWGR-C1,
+TX-C2,SITE-C,TX-C2,transformer,2500 kVA pad-mount 12.47 kV - 480Y/277 V,Vendor-Bravo,PO-C-3102,delivered,2026-08-12,2026-08-14,2026-08-20,Reno storage yard,2027-09-01,datasheets/TX-C2.txt,,SWGR-C2,

@@ -1,0 +1,385 @@
+{
+  "tool": "twin_check",
+  "version": "0.1.0",
+  "candidate": {
+    "label": "eaton_outline_2500kva",
+    "doc": "eaton_outline_2500kva.txt",
+    "equipment_type": "transformer",
+    "fields": {
+      "kva": {
+        "value": 2500.0,
+        "unit": "kVA",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 2,
+          "quote": "2500.0 kVA KNAN 65 AWR FR3"
+        },
+        "read_from": "2500.0 kVA",
+        "method": "regex",
+        "confidence": 0.8
+      },
+      "fluid": {
+        "value": "natural_ester",
+        "unit": "",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 2,
+          "quote": "2500.0 kVA KNAN 65 AWR FR3"
+        },
+        "read_from": "FR3",
+        "method": "regex",
+        "confidence": 0.95
+      },
+      "primary_v": {
+        "value": 12470.0,
+        "unit": "V",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 3,
+          "quote": "HV 12470D  95 kV BIL"
+        },
+        "read_from": "12470D",
+        "method": "regex",
+        "confidence": 0.95
+      },
+      "bil_kv": {
+        "value": 95.0,
+        "unit": "kV",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 3,
+          "quote": "HV 12470D  95 kV BIL"
+        },
+        "read_from": "95 kV",
+        "method": "regex",
+        "confidence": 0.95
+      },
+      "secondary_v": {
+        "value": 480.0,
+        "unit": "V",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 4,
+          "quote": "LV 480Y/277  30 kV BIL"
+        },
+        "read_from": "480Y/277",
+        "method": "regex",
+        "confidence": 0.95
+      },
+      "impedance_pct": {
+        "value": 5.75,
+        "unit": "%",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 5,
+          "quote": "5.75 %IZ"
+        },
+        "read_from": "5.75 %",
+        "method": "regex",
+        "confidence": 0.95
+      },
+      "weight_lb": {
+        "value": 14452.0,
+        "unit": "lb",
+        "source": {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 6,
+          "quote": "Approximate Weight  14452 lbs"
+        },
+        "read_from": "14452 lbs",
+        "method": "regex",
+        "confidence": 0.95,
+        "notes": {
+          "as_written": "14452 lbs"
+        }
+      }
+    },
+    "document_note": null
+  },
+  "slot": {
+    "label": "the slot specified in txstate_26_12_19_excerpt",
+    "spec": "txstate_26_12_19_excerpt.txt",
+    "requirements": [
+      {
+        "field": "primary_v",
+        "requirement": "12.47 kV",
+        "op": "eq",
+        "value": 12470.0,
+        "unit": "V",
+        "source": {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 4,
+          "quote": "12,470 Delta 95KV BIL primary,"
+        },
+        "method": "regex",
+        "confidence": 0.95
+      },
+      {
+        "field": "impedance_pct",
+        "requirement": "5.75% +/-7.5% (5.32 to 6.18%) or manufacturer's standard",
+        "op": "range",
+        "value": 5.75,
+        "unit": "%",
+        "source": {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 5,
+          "quote": "5.75% Impedance or manufacturer's standard"
+        },
+        "method": "regex",
+        "confidence": 0.95
+      },
+      {
+        "field": "bil_kv",
+        "requirement": "95 kV",
+        "op": "eq",
+        "value": 95.0,
+        "unit": "kV",
+        "source": {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 4,
+          "quote": "12,470 Delta 95KV BIL primary,"
+        },
+        "method": "regex",
+        "confidence": 0.95
+      },
+      {
+        "field": "fluid",
+        "requirement": "natural ester",
+        "op": "in",
+        "value": [
+          "natural_ester"
+        ],
+        "unit": "",
+        "source": {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 7,
+          "quote": "Insulating: FR-3 oil"
+        },
+        "method": "regex",
+        "confidence": 0.95
+      }
+    ],
+    "design_basis": {
+      "method": "infinite_bus",
+      "stated_in_spec": false,
+      "use_min_impedance": false,
+      "tolerance_pct": null,
+      "sources": []
+    },
+    "connected_documents": [
+      "lv_switchgear_42ka.txt"
+    ]
+  },
+  "verdict": "FAIL",
+  "confidence": 0.8,
+  "needs_human": false,
+  "decision_owner": "Engineer of record",
+  "headline_match": true,
+  "system_checks_run": true,
+  "spec_gaps": [
+    "Rated power",
+    "Secondary voltage"
+  ],
+  "summary": "eaton_outline_2500kva cannot stand in for the slot specified in txstate_26_12_19_excerpt: 1 blocking issue(s). Worst: Available fault current at lv_switchgear_42ka: found 56.5 kA, required <= 42 kA (lv_switchgear_42ka short-circuit rating). It matches on the headline ratings, so it looks like a twin, but it is not. The spec does not state Rated power, Secondary voltage, so those were not compared.",
+  "blocking_issues": [
+    "Available fault current at lv_switchgear_42ka: found 56.5 kA, required <= 42 kA (lv_switchgear_42ka short-circuit rating)"
+  ],
+  "checks": [
+    {
+      "check": "spec.primary_v",
+      "layer": "spec",
+      "title": "Primary voltage",
+      "status": "PASS",
+      "severity": "critical",
+      "required": "12.47 kV",
+      "actual": "12.47 kV",
+      "math": null,
+      "note": null,
+      "confidence": 0.95,
+      "sources": [
+        {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 4,
+          "quote": "12,470 Delta 95KV BIL primary,"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 3,
+          "quote": "HV 12470D  95 kV BIL"
+        }
+      ]
+    },
+    {
+      "check": "spec.impedance_pct",
+      "layer": "spec",
+      "title": "Percent impedance",
+      "status": "PASS",
+      "severity": "major",
+      "required": "5.75% +/-7.5% (5.32 to 6.18%) or manufacturer's standard",
+      "actual": "5.75%",
+      "math": null,
+      "note": "no tolerance stated: the usual +/-7.5% applied",
+      "confidence": 0.95,
+      "sources": [
+        {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 5,
+          "quote": "5.75% Impedance or manufacturer's standard"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 5,
+          "quote": "5.75 %IZ"
+        }
+      ]
+    },
+    {
+      "check": "spec.bil_kv",
+      "layer": "spec",
+      "title": "Primary BIL",
+      "status": "PASS",
+      "severity": "critical",
+      "required": "95 kV",
+      "actual": "95 kV",
+      "math": null,
+      "note": null,
+      "confidence": 0.95,
+      "sources": [
+        {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 4,
+          "quote": "12,470 Delta 95KV BIL primary,"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 3,
+          "quote": "HV 12470D  95 kV BIL"
+        }
+      ]
+    },
+    {
+      "check": "spec.fluid",
+      "layer": "spec",
+      "title": "Insulating fluid",
+      "status": "PASS",
+      "severity": "major",
+      "required": "natural ester",
+      "actual": "natural ester",
+      "math": null,
+      "note": null,
+      "confidence": 0.95,
+      "sources": [
+        {
+          "doc": "txstate_26_12_19_excerpt.txt",
+          "line": 7,
+          "quote": "Insulating: FR-3 oil"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 2,
+          "quote": "2500.0 kVA KNAN 65 AWR FR3"
+        }
+      ]
+    },
+    {
+      "check": "system.voltage",
+      "layer": "system",
+      "title": "Voltage into lv_switchgear_42ka",
+      "status": "PASS",
+      "severity": "critical",
+      "required": "<= 480 V (lv_switchgear_42ka rating)",
+      "actual": "480 V",
+      "math": null,
+      "note": null,
+      "confidence": 0.95,
+      "sources": [
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 4,
+          "quote": "LV 480Y/277  30 kV BIL"
+        },
+        {
+          "doc": "lv_switchgear_42ka.txt",
+          "line": 2,
+          "quote": "Rated voltage: 480 V"
+        }
+      ]
+    },
+    {
+      "check": "system.fault_current",
+      "layer": "system",
+      "title": "Available fault current at lv_switchgear_42ka",
+      "status": "FAIL",
+      "severity": "critical",
+      "required": "<= 42 kA (lv_switchgear_42ka short-circuit rating)",
+      "actual": "56.5 kA",
+      "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A; I_SC = 3,007 A / (5.319% / 100) = 56.5 kA (infinite bus)",
+      "note": "eaton_outline_2500kva would put 56.5 kA into lv_switchgear_42ka, which is rated 42 kA. Impedance used: nominal 5.75% less the 7.5% tolerance (worst case). Minimum impedance that keeps this within rating: 7.16% (as a nominal value before the 7.5% tolerance: 7.74%).",
+      "confidence": 0.8,
+      "sources": [
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 2,
+          "quote": "2500.0 kVA KNAN 65 AWR FR3"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 4,
+          "quote": "LV 480Y/277  30 kV BIL"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 5,
+          "quote": "5.75 %IZ"
+        },
+        {
+          "doc": "lv_switchgear_42ka.txt",
+          "line": 4,
+          "quote": "Short-circuit current rating: 42 kA at 480 V"
+        }
+      ]
+    },
+    {
+      "check": "system.ampacity",
+      "layer": "system",
+      "title": "Full-load current vs lv_switchgear_42ka main bus",
+      "status": "PASS",
+      "severity": "critical",
+      "required": "<= 4,000 A",
+      "actual": "3,007 A",
+      "math": "I_FL = 2,500 kVA x 1000 / (1.732 x 480 V) = 3,007 A",
+      "note": null,
+      "confidence": 0.8,
+      "sources": [
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 2,
+          "quote": "2500.0 kVA KNAN 65 AWR FR3"
+        },
+        {
+          "doc": "eaton_outline_2500kva.txt",
+          "line": 4,
+          "quote": "LV 480Y/277  30 kV BIL"
+        },
+        {
+          "doc": "lv_switchgear_42ka.txt",
+          "line": 3,
+          "quote": "Main bus: 4000 A"
+        }
+      ]
+    }
+  ],
+  "next_step": "Do not use this unit here. Pick a donor whose impedance meets the minimum shown, or ask the engineer of record about higher-rated switchgear or current-limiting protection.",
+  "rejected_llm_values": [],
+  "run_stats": {
+    "latency_ms": 5,
+    "extractor": "regex",
+    "llm_calls": 0,
+    "llm_model": null,
+    "llm_input_tokens": 0,
+    "llm_output_tokens": 0,
+    "llm_seconds": 0.0,
+    "llm_errors": []
+  },
+  "disclaimer": "Screening only. A licensed engineer of record must approve any substitution."
+}
